@@ -51,22 +51,32 @@ export default function PlanSettings({ onBack, initialPlanId = null }) {
         />
         {plans.map((plan) => (
           <div key={plan.id} className="card flex flex-col gap-3">
-            <div>
-              <p className="font-semibold text-sm text-body">
-                {plan.name}
-              </p>
-              <p className="text-xs mt-1 text-muted">
-                {plan.days?.length ?? 0} {t.days}
-                {isPrescribed(plan) && <> · {t.prescribedBadge}</>}
-              </p>
-            </div>
-            <div className="flex items-center justify-between gap-2">
-              {activePlanId === plan.id ? (
+            <div className="flex items-start justify-between gap-2">
+              <div className="min-w-0">
+                <p className="font-semibold text-sm text-body">
+                  {plan.name}
+                </p>
+                <p className="text-xs mt-1 text-muted">
+                  {plan.days?.length ?? 0} {t.days}
+                  {isPrescribed(plan) && <> · {t.prescribedBadge}</>}
+                </p>
+              </div>
+              {activePlanId === plan.id && (
                 <span
-                  className="text-xs px-2.5 py-1 rounded-lg font-medium ps-active"
+                  className="text-xs px-2.5 py-1 rounded-lg font-medium shrink-0 ps-active"
                 >
                   {t.activePlan}
                 </span>
+              )}
+            </div>
+            <div className="flex items-center justify-between gap-2">
+              {activePlanId === plan.id ? (
+                <button
+                  className="btn btn-ghost text-xs py-1.5 px-2.5"
+                  onClick={() => setActivePlan(null)}
+                >
+                  {t.unsetActive}
+                </button>
               ) : (
                 <button
                   className="btn btn-ghost text-xs py-1.5 px-2.5"
