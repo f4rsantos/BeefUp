@@ -60,3 +60,33 @@
   grid-template-columns: 1fr 1fr;
   gap: 12px;
 }
+
+.wp-grid + .card {
+  margin-top: 12px;
+}
+
+.wp-free {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 156px;
+  padding: 16px;
+  background: transparent;
+  border: 1.5px dashed var(--muted);
+  border-radius: var(--radius-card);
+  color: var(--text);
+  font: var(--font-title-headline);
+  cursor: pointer;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.wp-free:active {
+  transform: scale(0.97);
+}
+
+.wp-free:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}

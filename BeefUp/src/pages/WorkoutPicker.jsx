@@ -6,7 +6,7 @@ import NavHeader from "../components/ui/NavHeader";
 import "./WorkoutPicker.css";
 
 export default function WorkoutPicker({ onSelect, onBack }) {
-  const { t, lang, workouts } = useApp();
+  const { t, workouts } = useApp();
   const [query, setQuery] = useState("");
   // Favourites come from IndexedDB, so the list renders unsorted for the first
   // frame and re-sorts once they arrive.
@@ -103,9 +103,9 @@ export default function WorkoutPicker({ onSelect, onBack }) {
 
       <button
         className="btn btn-primary wk-free"
-        onClick={() => onSelect({ id: null, name: lang === "pt" ? "Treino Livre" : "Empty Workout", exercises: [] })}
+        onClick={() => onSelect({ id: null, name: t.freeWorkout, exercises: [] })}
       >
-        {lang === "pt" ? "Treino Livre" : "Empty Workout"}
+        {t.freeWorkout}
         <Play size={24} fill="currentColor" />
       </button>
     </div>
