@@ -290,19 +290,17 @@ export default function WorkoutPage({
             </>
           }
         />
-        {workouts.length === 0 ? (
-          <div className="card">
-            <EmptyState
-              icon={Dumbbell}
-              action={
-                <button className="btn btn-primary" onClick={onCreateWorkout}>
-                  <Plus size={16} /> {t.newWorkout}
-                </button>
-              }
-            />
-          </div>
-        ) : (
+        {(activePlan || workouts.length > 0) && (
           <div className="grid wp-grid">
+            {activePlan && (
+              <button
+                className="wp-free"
+                onClick={() => onStartWorkout({ workoutId: null, workoutName: t.freeWorkout })}
+              >
+                <Plus size={22} strokeWidth={2} aria-hidden="true" />
+                {t.freeWorkout}
+              </button>
+            )}
             {workouts.map((w) => {
               const parts = workoutBodyParts(w);
               const colors = workoutColors(parts);
@@ -346,6 +344,18 @@ export default function WorkoutPage({
                 </div>
               );
             })}
+          </div>
+        )}
+        {workouts.length === 0 && (
+          <div className="card">
+            <EmptyState
+              icon={Dumbbell}
+              action={
+                <button className="btn btn-primary" onClick={onCreateWorkout}>
+                  <Plus size={16} /> {t.newWorkout}
+                </button>
+              }
+            />
           </div>
         )}
       </section>
